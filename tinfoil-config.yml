@@ -1,18 +1,30 @@
-# Tinfoil Container Configuration
-# For updates: edit this file, commit, run the workflow (e.g., v0.0.2)
-cvm-version: 0.14.7
+cvm-version: "0.14.7"
 cpus: 2
 memory: 8192
 
+networks:
+  outbound:
+    egress: open
+
 containers:
-  - name: "hello-world"
-    image: "ghcr.io/tinfoilsh/tinfoil-containers-hello-world@sha256:c943b1cab16409e2e686ad71deab30364c27421852cdd6b3080df1c7a38331ed"
+  - name: zkapi-inference
+    image: "ghcr.io/r20064810-ai/zkapi-inference@sha256:9ecd651cabe558c7468402d3afebfef578bda43aea36eed9069fea2bf1b3ffcb"
+    networks: [outbound]
     env:
-      - MESSAGE: "Hello from Tinfoil"
+      - PAYMENT_HOST: "zkapi-payement-test.testing.containers.tinfoil.dev"
+      - PAYMENT_REPO: "r20064810-ai/random@v0.0.5"
+      - PAYMENT_PUBLIC_KEY: "3c68969dcfc217bab2750735b9957b06c438b394f16ddaa81375e75ba02cf5c1"
+      - INFERENCE_AUDIENCE: "zkapi-gateway-test"
+      - TINFOIL_MODEL: "deepseek-v4-1-flash"
+      - TINFOIL_MODEL_REPO: "tinfoilsh/confidential-model-router"
+      - ZKAPI_USE_ROUTER: "1"
     secrets:
-      - GREETING_TOKEN
+      - INFERENCE_GATEWAY_SECRET
+      - TINFOIL_API_KEY
 
 shim:
-  upstream-port: 8080
+  upstream-port: 8000
   paths:
-    - /*
+    - /receipt-key
+    - /infer
+    - /v1/messages
