@@ -12,7 +12,7 @@ containers:
     networks: [outbound]
     env:
       - PAYMENT_HOST: "zkapi-payement-test.testing.containers.tinfoil.dev"
-      - PAYMENT_REPO: "r20064810-ai/random@v0.0.8"
+      - PAYMENT_REPO: "r20064810-ai/random@v0.0.9"
       - PAYMENT_PUBLIC_KEY: "3c68969dcfc217bab2750735b9957b06c438b394f16ddaa81375e75ba02cf5c1"
       - INFERENCE_AUDIENCE: "zkapi-gateway-test"
       - TINFOIL_MODEL: "deepseek-v4-1-flash"
